@@ -31,7 +31,7 @@ Connecting a Garmin account is optional and is done through Garmin's own authori
 
 ## 5. Storage and service providers
 
-Your data and access tokens are stored in a Supabase database hosted in the European Union (France). Supabase acts as our hosting provider. No other third party receives your Garmin data: no analytics service, no advertising service, and no AI or data-processing service. If this ever changes, this policy will be updated and your consent requested beforehand.
+Your data and access tokens are stored in a Supabase database hosted in the European Union (Ireland). Supabase acts as our hosting provider. No other third party receives your Garmin data: no analytics service, no advertising service, and no AI or data-processing service. If this ever changes, this policy will be updated and your consent requested beforehand.
 
 ## 6. Sharing and sale
 
