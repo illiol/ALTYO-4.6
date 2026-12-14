@@ -191,8 +191,10 @@ export const WearableConnectionsPanel: React.FC<Props> = ({
 
     const providerMeta = WEARABLE_PROVIDERS[brand.id];
     const hasValidClientId = Boolean(brand.clientId && brand.clientId !== '0' && brand.clientId.trim() !== '');
-    if (hasValidClientId && brand.oauthUrl) {
-      const redirectUri = encodeURIComponent(`${window.location.origin}/oauth/callback`);
+    const supabaseUrl = import.meta.env.VITE_SUPABASE_URL;
+    if (hasValidClientId && brand.oauthUrl && supabaseUrl) {
+      // Doit correspondre exactement à l'URL enregistrée chez le fournisseur (ex. Garmin).
+      const redirectUri = encodeURIComponent(`${supabaseUrl}/functions/v1/wearables-oauth?provider=${brand.id}`);
       const scope = encodeURIComponent(providerMeta.scopes.join(' '));
       const authHref = `${brand.oauthUrl}?client_id=${encodeURIComponent(brand.clientId!)}&response_type=code&redirect_uri=${redirectUri}&scope=${scope}&state=${encodeURIComponent(userId)}`;
       addLog(brand.name, 'Ouverture de l’autorisation OAuth2 officielle…');
